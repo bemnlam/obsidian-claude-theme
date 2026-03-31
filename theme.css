@@ -1,34 +1,293 @@
-body {
-	--radius-s: 0px;
-	--radius-m: 0px;
-	--radius-l: 0px;
-	--input-radius: 0px;
-	--tab-radius-active: 0px;
-	--checkbox-radius: 0px;
-	--toggle-radius: 0px;
-	--toggle-thumb-radius: 0px;
-	--slider-thumb-radius: 0px;
+/* =============================================================
+   Claude — Obsidian Theme
+   Inspired by Anthropic's Claude brand palette
+   Install: Place in your vault's .obsidian/themes/ folder,
+            then select "Claude" in Settings → Appearance → Themes
+   ============================================================= */
+
+.theme-dark {
+  /* ── Core backgrounds ── */
+  --color-base-00: #0e0a0d;   /* deepest bg (modal backdrops) */
+  --color-base-05: #120d10;   /* editor / main pane bg */
+  --color-base-10: #1a1118;   /* sidebar bg */
+  --color-base-20: #231829;   /* hover surfaces */
+  --color-base-25: #2e1f2b;   /* active / selected items */
+  --color-base-30: #3d2a38;   /* borders, dividers */
+  --color-base-35: #4a3344;   /* subtle highlights */
+  --color-base-40: #5a3f52;   /* inactive icons */
+  --color-base-50: #7a5f72;   /* muted text, placeholders */
+  --color-base-60: #9a7a8a;   /* secondary text */
+  --color-base-70: #c9a8bc;   /* body text */
+  --color-base-100: #f0e6ec;  /* primary text */
+
+  /* ── Accent — Claude Orange ── */
+  --color-accent-hsl: 20, 78%, 57%;
+  --color-accent: #e86c3a;
+  --color-accent-1: #c9705a;  /* h2, warm coral */
+  --color-accent-2: #f0b89a;  /* inline code, highlights */
+  --color-accent-3: #f5d4c0;  /* very light tint */
+
+  /* ── Semantic colours ── */
+  --color-red:    #c0504a;
+  --color-orange: #e86c3a;
+  --color-yellow: #d4a85a;
+  --color-green:  #5a9a72;
+  --color-cyan:   #5a8a9a;
+  --color-blue:   #5a72aa;
+  --color-purple: #8a62aa;
+  --color-pink:   #c06080;
+
+  /* ── UI mappings ── */
+  --background-primary:          var(--color-base-05);
+  --background-primary-alt:      var(--color-base-10);
+  --background-secondary:        var(--color-base-10);
+  --background-secondary-alt:    var(--color-base-20);
+  --background-modifier-border:  var(--color-base-30);
+  --background-modifier-hover:   var(--color-base-20);
+  --background-modifier-active:  var(--color-base-25);
+  --background-modifier-error:   rgba(192, 80, 74, 0.15);
+  --background-modifier-success: rgba(90, 154, 114, 0.15);
+
+  --text-normal:          var(--color-base-70);
+  --text-muted:           var(--color-base-60);
+  --text-faint:           var(--color-base-50);
+  --text-on-accent:       #fff8f5;
+  --text-error:           var(--color-red);
+  --text-success:         var(--color-green);
+  --text-selection:       rgba(232, 108, 58, 0.22);
+  --text-highlight-bg:    rgba(232, 108, 58, 0.18);
+
+  --interactive-normal:   var(--color-base-20);
+  --interactive-hover:    var(--color-base-25);
+  --interactive-accent:   var(--color-accent);
+  --interactive-accent-hover: #d45e2e;
+
+  --scrollbar-thumb-bg:         rgba(232, 108, 58, 0.25);
+  --scrollbar-active-thumb-bg:  rgba(232, 108, 58, 0.5);
+
+  /* ── Headings ── */
+  --h1-color: #e86c3a;
+  --h2-color: #c9705a;
+  --h3-color: #d4a85a;
+  --h4-color: #9a7a8a;
+  --h5-color: #7a5f72;
+  --h6-color: #5a3f52;
+
+  /* ── Code ── */
+  --code-background:    #1e1420;
+  --code-normal:        #f0b89a;
+  --code-comment:       #5a3f52;
+  --code-function:      #e86c3a;
+  --code-important:     #c9705a;
+  --code-keyword:       #c06080;
+  --code-operator:      #d4a85a;
+  --code-property:      #c9a8bc;
+  --code-string:        #5a9a72;
+  --code-tag:           #5a72aa;
+  --code-value:         #f0b89a;
+
+  /* ── Inline code ── */
+  --inline-title-color: var(--color-accent);
+
+  /* ── Blockquote ── */
+  --blockquote-border-color: var(--color-accent);
+  --blockquote-color:        var(--color-base-60);
+
+  /* ── Links ── */
+  --link-color:               var(--color-accent);
+  --link-color-hover:         #f0935a;
+  --link-unresolved-color:    var(--color-base-50);
+  --link-external-color:      #c9705a;
+  --link-external-color-hover:#e86c3a;
+
+  /* ── Tags ── */
+  --tag-color:            var(--color-accent);
+  --tag-background:       rgba(232, 108, 58, 0.12);
+  --tag-background-hover: rgba(232, 108, 58, 0.22);
+  --tag-border-color:     rgba(232, 108, 58, 0.3);
+  --tag-border-width:     1px;
+  --tag-padding-x:        0.6em;
+  --tag-padding-y:        0.15em;
+  --tag-radius:           1em;
+
+  /* ── Graph ── */
+  --graph-node:           var(--color-base-40);
+  --graph-node-focused:   var(--color-accent);
+  --graph-node-tag:       #d4a85a;
+  --graph-node-attachment:#5a72aa;
+  --graph-line:           var(--color-base-30);
+  --graph-text:           var(--color-base-60);
+
+  /* ── Checkbox ── */
+  --checkbox-color:        var(--color-accent);
+  --checkbox-border-color: var(--color-base-40);
+  --checkbox-radius:       3px;
+
+  /* ── Tables ── */
+  --table-header-background:      var(--color-base-20);
+  --table-row-even-background:    transparent;
+  --table-row-odd-background:     rgba(255,255,255,0.015);
+  --table-border-color:           var(--color-base-30);
+
+  /* ── Callouts ── */
+  --callout-default:  var(--color-base-50);
+  --callout-info:     var(--color-blue);
+  --callout-todo:     var(--color-accent);
+  --callout-tip:      var(--color-green);
+  --callout-success:  var(--color-green);
+  --callout-question: var(--color-yellow);
+  --callout-warning:  var(--color-yellow);
+  --callout-failure:  var(--color-red);
+  --callout-danger:   var(--color-red);
+  --callout-bug:      var(--color-pink);
+  --callout-example:  var(--color-purple);
+  --callout-quote:    var(--color-base-50);
+
+  /* ── Misc ── */
+  --divider-color:         var(--color-base-30);
+  --hr-color:              var(--color-base-30);
+  --bold-color:            var(--color-accent-3);
+  --italic-color:          #d4b8c8;
+  --nav-item-color:        var(--color-base-60);
+  --nav-item-color-hover:  var(--color-base-70);
+  --nav-item-color-active: var(--color-accent);
+  --nav-item-background-hover:   var(--color-base-20);
+  --nav-item-background-active:  var(--color-base-25);
+  --vault-name-color:      var(--color-accent);
+  --status-bar-background: var(--color-accent);
+  --status-bar-text-color: #fff8f5;
+  --titlebar-background:   var(--color-base-10);
+  --titlebar-text-color:   var(--color-base-60);
+  --ribbon-background:     var(--color-base-10);
+  --ribbon-background-collapsed: var(--color-base-10);
+  --modal-background:      var(--color-base-10);
+  --prompt-background:     var(--color-base-10);
 }
 
-.workspace-tab-header.is-active::before, .workspace-tab-header.is-active::after {
-	display: none;
+/* ── Light variant ── */
+.theme-light {
+  --color-accent: #c9502a;
+  --color-accent-1: #a04030;
+  --color-accent-2: #e86c3a;
+
+  --background-primary:       #fdf8f5;
+  --background-primary-alt:   #f5ede8;
+  --background-secondary:     #f0e4dc;
+  --background-modifier-hover:#e8d8cc;
+
+  --text-normal:  #2e1f1a;
+  --text-muted:   #7a5040;
+  --text-faint:   #aa8070;
+
+  --h1-color: #c9502a;
+  --h2-color: #a04030;
+  --h3-color: #b07040;
+
+  --code-background: #f5ede8;
+  --code-normal:     #a04030;
+
+  --link-color:          #c9502a;
+  --link-color-hover:    #a04030;
+  --tag-color:           #c9502a;
+  --tag-background:      rgba(201, 80, 42, 0.1);
+  --status-bar-background: #c9502a;
 }
 
-svg * {
-	stroke-linecap: square;
-	stroke-linejoin: miter;
-	rx: 0;
-	ry: 0;
+/* ══════════════════════════════════════
+   Component overrides
+   ══════════════════════════════════════ */
+
+/* Workspace & panes */
+.workspace-leaf-content { border-radius: 0; }
+.workspace-tab-header.is-active { color: var(--color-accent) !important; }
+.workspace-tab-header-inner-icon svg { color: var(--color-base-50); }
+.workspace-tab-header.is-active .workspace-tab-header-inner-icon svg {
+  color: var(--color-accent);
 }
 
-.menu {
-	padding: var(--size-2-1);
+/* Status bar */
+.status-bar {
+  background-color: var(--color-accent) !important;
+  color: #fff8f5 !important;
+}
+.status-bar-item { color: rgba(255,248,245,0.85) !important; }
+
+/* Vault name */
+.vault-name { color: var(--color-accent) !important; font-weight: 500; }
+
+/* Nav files */
+.nav-file-title.is-active {
+  background: var(--color-base-25);
+  color: var(--color-accent) !important;
+  border-left: 3px solid var(--color-accent);
 }
 
-.menu-item {
-	padding: var(--size-4-1) var(--size-4-2);
+/* Headings in editor */
+.cm-header-1 { color: var(--h1-color) !important; font-weight: 500; }
+.cm-header-2 { color: var(--h2-color) !important; font-weight: 500; }
+.cm-header-3 { color: var(--h3-color) !important; font-weight: 500; }
+.cm-header-4 { color: var(--h4-color) !important; }
+.cm-header-5 { color: var(--h5-color) !important; }
+.cm-header-6 { color: var(--h6-color) !important; }
+
+/* Rendered headings */
+.markdown-preview-view h1 { color: var(--h1-color); }
+.markdown-preview-view h2 { color: var(--h2-color); }
+.markdown-preview-view h3 { color: var(--h3-color); }
+
+/* Inline code */
+.cm-s-obsidian span.cm-inline-code,
+.markdown-preview-view code {
+  background: var(--code-background);
+  color: var(--code-normal);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.9em;
 }
 
-.menu-separator {
-	margin: var(--size-2-1) calc(var(--size-2-1) * -1);
+/* Code blocks */
+pre code {
+  background: var(--code-background) !important;
+  border: 1px solid var(--color-base-30);
+  border-radius: 6px;
 }
+
+/* Blockquotes */
+.markdown-preview-view blockquote {
+  border-left: 3px solid var(--blockquote-border-color);
+  background: rgba(232,108,58,0.06);
+  border-radius: 0 6px 6px 0;
+  padding: 0.6em 1em;
+  color: var(--blockquote-color);
+  font-style: italic;
+}
+
+/* Horizontal rule */
+.markdown-preview-view hr {
+  border: none;
+  border-top: 1px solid var(--hr-color);
+  margin: 1.5em 0;
+}
+
+/* Graph view */
+.graph-view.color-fill         { color: var(--graph-node); }
+.graph-view.color-fill-focused { color: var(--graph-node-focused); }
+.graph-view.color-line         { color: var(--graph-line); }
+.graph-view.color-text         { color: var(--graph-text); }
+
+/* Quick switcher / modal */
+.prompt { border: 1px solid var(--color-base-30); }
+.suggestion-item.is-selected { background: var(--color-base-25); }
+.suggestion-highlight { color: var(--color-accent); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb-bg);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-active-thumb-bg); }
+
+/* Selection */
+::selection { background: var(--text-selection); }
