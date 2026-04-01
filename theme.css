@@ -5,6 +5,108 @@
             then select "Claude" in Settings → Appearance → Themes
    ============================================================= */
 
+/* ── Fonts ────────────────────────────────────────────────────
+   Claude's UI uses two commercial typefaces:
+     • Styrene B (Commercial Type)  — UI & body text
+     • Galaxie Copernicus           — Display / headings
+   We load their closest open-source equivalents from Google Fonts:
+     • Plus Jakarta Sans  ≈ Styrene B  (rounded, friendly sans)
+     • Lora               ≈ Galaxie Copernicus (transitional serif)
+     • JetBrains Mono                  (code blocks)
+   ────────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap');
+
+/* ── Typography variables ── */
+:root {
+  /* Obsidian's own font variables — must be literal stacks, NOT var() references.
+     app.css resolves these before theme custom props are available, so chaining
+     through a custom var produces the "??" fallback seen in the browser. */
+  --font-interface: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-text:      'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-monospace: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+
+  /* Sizing & spacing */
+  --font-text-size:       16px;
+  --line-height-normal:   1.75;
+  --line-height-tight:    1.4;
+  --font-ui-small:        13px;
+  --font-ui-smaller:      11px;
+  --h1-size:  1.9em;
+  --h2-size:  1.5em;
+  --h3-size:  1.25em;
+  --h4-size:  1.1em;
+  --h5-size:  1em;
+  --h6-size:  0.9em;
+  --h1-weight: 500;
+  --h2-weight: 500;
+  --h3-weight: 500;
+  --h4-weight: 500;
+}
+
+/* ── Apply heading font globally ── */
+.markdown-preview-view h1,
+.markdown-preview-view h2,
+.markdown-preview-view h3,
+.markdown-preview-view h4,
+.markdown-preview-view h5,
+.markdown-preview-view h6,
+.cm-header-1,
+.cm-header-2,
+.cm-header-3,
+.cm-header-4,
+.cm-header-5,
+.cm-header-6,
+.inline-title {
+  font-family: 'Lora', ui-serif, Georgia, serif !important;
+  letter-spacing: -0.01em;
+}
+
+/* Inline title (file name shown at top of note) */
+.inline-title {
+  font-family: 'Lora', ui-serif, Georgia, serif !important;
+  font-size: 2em;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+/* Body / editor */
+.cm-editor, .cm-scroller,
+.markdown-preview-view,
+.markdown-source-view {
+  font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif !important;
+  font-size: var(--font-text-size);
+  line-height: var(--line-height-normal);
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+/* UI elements — sidebar, tabs, modals */
+.workspace,
+.nav-file-title,
+.nav-folder-title,
+.status-bar,
+.workspace-tab-header,
+.modal,
+.prompt,
+.menu {
+  font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif !important;
+}
+
+/* Code */
+code, pre, .cm-s-obsidian .cm-inline-code,
+.HyperMD-codeblock, .cm-content pre {
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace !important;
+  font-size: 0.875em;
+  font-feature-settings: "liga" 0, "calt" 1;
+  letter-spacing: 0;
+}
+
+/* Blockquote — lean into the serif feel */
+.markdown-preview-view blockquote {
+  font-family: 'Lora', ui-serif, Georgia, serif !important;
+  font-style: italic;
+}
+
 .theme-dark {
   /* ── Core backgrounds ── */
   --color-base-00: #0e0a0d;   /* deepest bg (modal backdrops) */
